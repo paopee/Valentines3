@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #ffdde1, #ee9ca7);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+    }
+    .card {
+      background: rgba(255,255,255,0.85);
+      padding: 40px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      position: relative;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 30px;
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      margin: 10px;
+      font-weight: bold;
+    }
+    #yes {
+      background: #22c55e;
+      color: white;
+    }
+    #no {
+      background: #ef4444;
+      color: white;
+      position: absolute;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      place-items: center;
+    }
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 20px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h1>do you want to be my valentines</h1>
+    <button id="yes">Yes 💘</button>
+    <button id="no">No 💔</button>
+  </div>
+
+  <div class="modal" id="modal">
+    <img src="valentine-photo.jpg" alt="Valentine photo">
+  </div>
+
+  <script>
+    const no = document.getElementById("no");
+    const card = document.getElementById("card");
+
+    function moveNo(e) {
+      const rect = card.getBoundingClientRect();
+      const x = Math.random() * (rect.width - 100);
+      const y = Math.random() * (rect.height - 60);
+      no.style.left = x + "px";
+      no.style.top = y + "px";
+    }
+
+    document.addEventListener("mousemove", moveNo);
+
+    document.getElementById("yes").onclick = () => {
+      document.getElementById("modal").style.display = "grid";
+    };
+
+    document.getElementById("modal").onclick = () => {
+      document.getElementById("modal").style.display = "none";
+    };
+  </script>
+</body>
+</html>
